@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#0b1324">
 <meta name="description" content="Tap once to see where you are on a live map. Your location stays on your device.">
 <title>Find me on the map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@500;600&display=swap">
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 <meta property="og:title" content="Where am I right now?">
@@ -21,13 +24,16 @@
     --accent:#0d9488; --accent-2:#14b8a6; --accent-soft:rgba(13,148,136,.12);
     --warn:#b45309; --warn-soft:#fff7ed; --err:#be123c; --err-soft:#fff1f2;
     --r-lg:22px; --r-md:14px;
+    --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+    --text:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
     --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 40px -12px rgba(15,23,42,.25);
   }
   *{box-sizing:border-box}
   html{background:var(--night)}
   body{
     margin:0;min-height:100vh;
-    font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font:16px/1.5 var(--text);
     color:var(--ink);
     background:
       radial-gradient(1100px 520px at 88% -8%, rgba(20,184,166,.22), transparent 62%),
@@ -40,7 +46,7 @@
 
   /* Header */
   /* Coordinate readout: fills in with the visitor's own position */
-  .readout{display:flex;align-items:center;gap:14px;font:500 .78rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:#64748b;text-transform:uppercase}
+  .readout{display:flex;align-items:center;gap:14px;font:500 .78rem/1 var(--mono);letter-spacing:.06em;color:#64748b;text-transform:uppercase}
   .readout::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(148,163,184,.35),transparent)}
   .readout dl{display:flex;gap:18px;margin:0}
   .readout dt{display:inline;color:#7c8aa0;margin-right:6px}
@@ -52,15 +58,7 @@
   .readout .perm[data-state="granted"]{color:#5eead4;text-decoration:none;cursor:default}
   .readout .perm[data-state="denied"]{color:#fda4af;text-decoration-color:rgba(253,164,175,.5)}
   @media (max-width:520px){.readout{flex-wrap:wrap;row-gap:6px}.readout::after{display:none}.readout dl{gap:12px}}
-  h1{color:#f8fafc;font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.12;letter-spacing:-.02em;margin:14px 0 8px;font-weight:750}
-  .lead{color:#cbd5e1;margin:0;max-width:46ch;font-size:clamp(.98rem,2.2vw,1.08rem)}
-  .intro{margin-top:clamp(18px,3vw,30px)}
-  .intro h1{margin-top:0}
-  @media (min-width:820px){
-    .intro{display:grid;grid-template-columns:1fr minmax(0,38ch);gap:40px;align-items:end}
-    .intro h1{margin:0}
-    .intro .lead{padding-bottom:6px}
-  }
+  h1{font-family:var(--display);color:#f8fafc;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;font-variation-settings:"opsz" 96;line-height:1.04;letter-spacing:-.022em;word-spacing:.04em;margin:clamp(18px,3vw,30px) 0 0}
 
   /* Map card */
   .stage{position:relative;margin-top:clamp(18px,3vw,28px);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.08);background:#dfe7ef;isolation:isolate}
@@ -84,10 +82,10 @@
   }
   .stage.idle .panel{bottom:50%;transform:translate(-50%,50%);text-align:center}
   @media (max-width:640px){ .stage:not(.idle) .panel{bottom:34px} }
-  .panel h2{margin:0 0 4px;font-size:1.12rem;letter-spacing:-.01em}
+  .panel h2{margin:0 0 4px;font-size:1.18rem;font-weight:650;letter-spacing:-.02em}
   .panel p{margin:0;color:var(--muted);font-size:.94rem}
 
-  .btn{appearance:none;border:0;cursor:pointer;font:600 1rem/1 inherit;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;transition:transform .12s,filter .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .btn{appearance:none;border:0;cursor:pointer;font-family:var(--display);font-weight:600;font-size:1rem;line-height:1;letter-spacing:-.005em;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;transition:transform .12s,filter .15s,background .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .btn:active{transform:scale(.97)}
   .btn:focus-visible{outline:3px solid #5eead4;outline-offset:3px}
   .btn svg{width:19px;height:19px;flex:none}
@@ -111,7 +109,7 @@
 
   /* Result */
   .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
   .chip.low{background:var(--warn-soft);color:var(--warn)}
   .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
   .actions .btn{flex:1 1 auto}
@@ -154,10 +152,7 @@
     <dl aria-hidden="true"><div><dt>Lat</dt><dd id="r-lat">--.-----</dd></div><div><dt>Lng</dt><dd id="r-lng">---.-----</dd></div></dl>
     <button class="perm" id="perm" type="button" data-state="prompt" aria-live="polite">Not shared · Share</button>
   </div>
-  <div class="intro">
-    <h1>Where am I right now?</h1>
-    <p class="lead">One tap shows your exact spot on the map. Only you can see it — nothing is sent or saved.</p>
-  </div>
+  <h1>Where am I right now?</h1>
 
   <section class="stage idle" id="stage" aria-label="Your location on a map">
     <div id="map" role="application" aria-label="Interactive map"></div>
